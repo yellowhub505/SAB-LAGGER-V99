@@ -1,0 +1,70 @@
+--// Simple Moveable UI Example in Roblox Lua
+
+-- Create ScreenGui
+local screenGui = Instance.new("ScreenGui")
+screenGui.Parent = game.Players.LocalPlayer:WaitForChild("PlayerGui")
+
+-- Main Frame
+local mainFrame = Instance.new("Frame")
+mainFrame.Size = UDim2.new(0, 200, 0, 180)
+mainFrame.Position = UDim2.new(0.5, -100, 0.5, -90)
+mainFrame.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
+mainFrame.BorderSizePixel = 2
+mainFrame.BorderColor3 = Color3.fromRGB(255, 215, 0) -- gold border
+mainFrame.Active = true
+mainFrame.Draggable = true
+mainFrame.Visible = false
+mainFrame.Parent = screenGui
+
+-- Rounded corners
+local corner = Instance.new("UICorner")
+corner.CornerRadius = UDim.new(0, 10)
+corner.Parent = mainFrame
+
+-- Title Label (Yellow Hub)
+local titleLabel = Instance.new("TextLabel")
+titleLabel.Size = UDim2.new(1, 0, 0, 30)
+titleLabel.BackgroundTransparency = 1
+titleLabel.Text = "Yellow Hub"
+titleLabel.TextColor3 = Color3.fromRGB(255, 223, 0) -- bright yellow
+titleLabel.Font = Enum.Font.SourceSansBold
+titleLabel.TextScaled = true
+titleLabel.Parent = mainFrame
+
+-- Lagger Button
+local laggerBtn = Instance.new("TextButton")
+laggerBtn.Size = UDim2.new(0, 180, 0, 40)
+laggerBtn.Position = UDim2.new(0, 10, 0, 40)
+laggerBtn.Text = "Lagger"
+laggerBtn.Parent = mainFrame
+
+laggerBtn.MouseButton1Click:Connect(function()
+    print("Lagger Activated!") -- replace with your lagger function
+end)
+
+-- Speed Boost Button
+local speedBtn = Instance.new("TextButton")
+speedBtn.Size = UDim2.new(0, 180, 0, 40)
+speedBtn.Position = UDim2.new(0, 10, 0, 90)
+speedBtn.Text = "Speed Boost"
+speedBtn.Parent = mainFrame
+
+speedBtn.MouseButton1Click:Connect(function()
+    print("Speed Boost Activated!") -- replace with your speed boost function
+end)
+
+-- Circle Toggle Button
+local toggleBtn = Instance.new("TextButton")
+toggleBtn.Size = UDim2.new(0, 50, 0, 50)
+toggleBtn.Position = UDim2.new(1, -60, 0.5, -25)
+toggleBtn.Text = "O"
+toggleBtn.Parent = screenGui
+
+toggleBtn.MouseButton1Click:Connect(function()
+    mainFrame.Visible = not mainFrame.Visible
+end)
+
+-- Delay before showing UI
+task.delay(30, function()
+    mainFrame.Visible = true
+end)
